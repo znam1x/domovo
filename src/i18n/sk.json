@@ -1,0 +1,456 @@
+{
+  "meta": {
+    "title": "Domovo — rekonštrukcia bytov na kľúč v Bratislave",
+    "description": "Pevný rozpočet, termín 45 dní, záruka 3 roky."
+  },
+  "nav": {
+    "services": "Služby",
+    "portfolio": "Realizácie",
+    "process": "Ako pracujeme",
+    "faq": "Otázky",
+    "contacts": "Kontakt",
+    "calculator": "Vypočítať cenu",
+    "menu": "Menu"
+  },
+  "common": {
+    "skip": "Preskočiť na obsah",
+    "demo": "",
+    "perM2": "za m²",
+    "from": "od",
+    "perPoint": "za bod",
+    "perJob": "za prácu"
+  },
+  "hero": {
+    "eyebrow": "Rekonštrukcie bytov v novostavbách, Bratislava",
+    "title": "Rekonštrukcia na kľúč za 45 dní s pevným rozpočtom",
+    "subtitle": "Cenu povieme pred začiatkom prác a nemeníme ju. Ak nestihneme termín, platíme zmluvnú pokutu.",
+    "cta": "Vypočítať cenu",
+    "stats": [
+      {
+        "value": "12 rokov",
+        "label": "na trhu"
+      },
+      {
+        "value": "480+",
+        "label": "odovzdaných bytov"
+      },
+      {
+        "value": "3 roky",
+        "label": "záruka na práce"
+      }
+    ],
+    "imageAlt": "Svetlá obývačka po rekonštrukcii"
+  },
+  "calc": {
+    "title": "Kalkulačka ceny",
+    "lead": "Orientačná cena za minútu. Presný rozpočet pripravíme po obhliadke a zapíšeme ho do zmluvy.",
+    "area": "Plocha, m²",
+    "areaHint": "Od 20 do 300 m²",
+    "type": "Typ rekonštrukcie",
+    "types": {
+      "cosmetic": {
+        "name": "Kozmetická",
+        "hint": "Maľovanie, tapety, podlaha. Bez výmeny rozvodov."
+      },
+      "capital": {
+        "name": "Kompletná",
+        "hint": "Elektrina, voda, potery, obklady."
+      },
+      "design": {
+        "name": "Dizajnová",
+        "hint": "Kompletná rekonštrukcia s autorskými riešeniami."
+      }
+    },
+    "rooms": "Počet izieb",
+    "roomsOptions": [
+      "1 izba",
+      "2 izby",
+      "3 izby",
+      "4 izby",
+      "5 a viac"
+    ],
+    "design": "Potrebujem dizajnový projekt",
+    "resultLabel": "Orientačná cena",
+    "from": "od",
+    "to": "do",
+    "empty": "Zadajte plochu od 20 do 300 m²",
+    "note": "Ide o odhad, nie o ponuku. Konečná cena sa určí v zmluve po obhliadke.",
+    "formTitle": "Získať presný rozpočet",
+    "formLead": "Nechajte nám kontakt a ozveme sa do jedného pracovného dňa.",
+    "roomsShort": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5+"
+    ],
+    "includes": {
+      "title": "Čo zahŕňa rozpätie",
+      "items": [
+        "Práce a materiály zvolenej úrovne",
+        "Odvoz odpadu a upratanie po rekonštrukcii",
+        "Záruka 3 roky na práce"
+      ]
+    },
+    "cta": "Získať presný rozpočet",
+    "summary": "Váš výpočet: {area} m², {type}, {min} – {max}",
+    "breakdown": {
+      "title": "Rozpis rozpočtu",
+      "works": "Práce",
+      "materials": "Materiály",
+      "other": "Ostatné"
+    }
+  },
+  "form": {
+    "name": "Meno",
+    "phone": "Telefón",
+    "comment": "Poznámka (nepovinné)",
+    "submit": "Odoslať dopyt",
+    "sending": "Odosielame…",
+    "ok": "Ďakujeme! Dopyt bol odoslaný, čoskoro sa vám ozveme.",
+    "error": "Odoslanie sa nepodarilo. Skontrolujte polia a skúste to znova.",
+    "privacy": "Požiadavka sa použije len na odpoveď na váš dopyt."
+  },
+  "services": {
+    "title": "Služby",
+    "lead": "Ceny sú uvedené „od“ a závisia od stavu bytu.",
+    "items": [
+      {
+        "title": "Kozmetická rekonštrukcia",
+        "text": "Obnovíme steny, stropy a podlahy bez zásahu do rozvodov.",
+        "details": {
+          "includes": [
+            "Príprava a maľovanie stien a stropov",
+            "Tapety alebo dekoratívny náter",
+            "Kladenie laminátu alebo linolea"
+          ],
+          "term": "14–25 dní",
+          "basis": "Cena sa počíta za m² podlahy; materiály zvolenej úrovne sú v rozpätí.",
+          "excludes": [
+            "Výmena elektriny a potrubí",
+            "Zmena dispozície"
+          ]
+        }
+      },
+      {
+        "title": "Kompletná rekonštrukcia",
+        "text": "Elektroinštalácia, voda, potery, vyrovnanie stien a finálne úpravy.",
+        "details": {
+          "includes": [
+            "Elektrina a voda so zápismi o skrytých prácach",
+            "Poter a vyrovnanie stien",
+            "Obklady, maľovanie, podlahy, dvere"
+          ],
+          "term": "30–45 dní",
+          "basis": "Za m² plochy; rozpočet sa zapíše do zmluvy po obhliadke.",
+          "excludes": [
+            "Nábytok a spotrebiče",
+            "Dizajnový projekt (objednáva sa zvlášť)"
+          ]
+        }
+      },
+      {
+        "title": "Dizajnová rekonštrukcia",
+        "text": "Individuálne riešenia, výber materiálov a autorský dozor.",
+        "details": {
+          "includes": [
+            "Autorské riešenia a výber materiálov",
+            "Autorský dozor dizajnéra",
+            "Kompletná rekonštrukcia na kľúč"
+          ],
+          "term": "45–70 dní",
+          "basis": "Za m² plochy; náročné materiály sa dohodnú v rozpočte.",
+          "excludes": [
+            "Nábytok podľa individuálnych výkresov",
+            "Dekoračné predmety"
+          ]
+        }
+      },
+      {
+        "title": "Kúpeľňa na kľúč",
+        "text": "Hydroizolácia, obklady, zariaďovacie predmety a nábytok naraz.",
+        "details": {
+          "includes": [
+            "Hydroizolácia a kladenie obkladov",
+            "Montáž zariaďovacích predmetov a nábytku",
+            "Vetranie a osvetlenie"
+          ],
+          "term": "14–21 dní",
+          "basis": "Pevná cena za prácu pri ploche do 6 m².",
+          "excludes": [
+            "Zväčšenie kúpeľne na úkor stien",
+            "Zariadenie drahšie než zvolená úroveň"
+          ]
+        }
+      },
+      {
+        "title": "Elektrina a voda",
+        "text": "Rozvody, rozvádzač, podlahové kúrenie, výmena potrubí so zápismi o skrytých prácach.",
+        "details": {
+          "includes": [
+            "Rozvody a body elektriny",
+            "Rozvádzač a uzemnenie",
+            "Výmena potrubí a podlahové kúrenie"
+          ],
+          "term": "7–14 dní",
+          "basis": "Za bod: zásuvka, vypínač, svietidlo alebo vývod vody.",
+          "excludes": [
+            "Úpravy po drážkovaní",
+            "Schvaľovanie so správcom domu"
+          ]
+        }
+      },
+      {
+        "title": "Dizajnový projekt",
+        "text": "Dispozícia, vizualizácie a výkresy pre stavebnú čatu.",
+        "details": {
+          "includes": [
+            "Dispozícia a zónovanie",
+            "Vizualizácie hlavných miestností",
+            "Výkresy pre stavebnú čatu"
+          ],
+          "term": "10–20 dní",
+          "basis": "Za m² plochy bytu.",
+          "excludes": [
+            "Autorský dozor (samostatná služba)",
+            "Nákup nábytku"
+          ]
+        }
+      }
+    ],
+    "labels": {
+      "open": "Podrobnosti",
+      "close": "Zavrieť",
+      "includes": "Čo zahŕňa",
+      "term": "Trvanie",
+      "basis": "Za čo sa počíta cena",
+      "excludes": "Čo nezahŕňa"
+    }
+  },
+  "portfolio": {
+    "title": "Realizácie",
+    "lead": "Posunutím posuvníka porovnáte stav pred a po.",
+    "filterLabel": "Typ rekonštrukcie",
+    "filters": {
+      "all": "Všetky",
+      "cosmetic": "Kozmetická",
+      "capital": "Kompletná",
+      "design": "Dizajnová"
+    },
+    "before": "Pred",
+    "after": "Po",
+    "slider": "Porovnanie pred a po, objekt {title}",
+    "meta": "{area} m² · {days} dní",
+    "beforeAlt": "Byt pred rekonštrukciou",
+    "afterAlt": "Byt po rekonštrukcii",
+    "details": {
+      "open": "Podrobnosti",
+      "close": "Zavrieť",
+      "area": "Plocha",
+      "district": "Mestská časť",
+      "term": "Trvanie",
+      "type": "Typ rekonštrukcie",
+      "days": "{days} dní"
+    },
+    "projects": {
+      "p1": "Obnova obývačky: maľovanie stien, nová podlaha a osvetlenie. Bez zásahu do rozvodov.",
+      "p2": "Kuchyňa s novou elektrinou a vodou, obkladmi a linkou. Každá etapa prevzatá protokolom.",
+      "p3": "Kúpeľňa na kľúč: hydroizolácia, obklady, zariaďovacie predmety a nábytok naraz.",
+      "p4": "Autorská spálňa: vybrané materiály, svetlo a dozor dizajnéra až do odovzdania.",
+      "p5": "Detská izba s bezpečnými materiálmi, podlahovým kúrením a miestom na hru a učenie.",
+      "p6": "Chodba s novou podlahou, vstavanou skriňou a osvetlením. Hotová za 12 dní."
+    },
+    "rooms": {
+      "living": "Obývačka",
+      "kitchen": "Kuchyňa",
+      "bathroom": "Kúpeľňa",
+      "bedroom": "Spálňa",
+      "kids": "Detská izba",
+      "hallway": "Chodba"
+    },
+    "altBefore": "{room} pred rekonštrukciou",
+    "altAfter": "{room} po rekonštrukcii"
+  },
+  "process": {
+    "title": "Ako pracujeme",
+    "lead": "Päť krokov, 45 dní od zmluvy po kľúče.",
+    "steps": [
+      {
+        "title": "Zameranie a zmluva",
+        "text": "Prídeme, zameriame, určíme rozsah prác a podpíšeme zmluvu.",
+        "days": "Dni 1–3"
+      },
+      {
+        "title": "Rozpočet a materiály",
+        "text": "Odsúhlasíme rozpočet a materiály objednáme vopred.",
+        "days": "Dni 4–7"
+      },
+      {
+        "title": "Hrubé práce",
+        "text": "Rozvody, potery, vyrovnanie. Zápisy o skrytých prácach.",
+        "days": "Dni 8–25"
+      },
+      {
+        "title": "Finálne úpravy",
+        "text": "Obklady, maľovanie, podlahy, dvere, zariadenie.",
+        "days": "Dni 26–40"
+      },
+      {
+        "title": "Odovzdanie a upratanie",
+        "text": "Spolu skontrolujeme, odstránime vady a upraceme.",
+        "days": "Dni 41–45"
+      }
+    ]
+  },
+  "guarantees": {
+    "title": "Záruky a zmluva",
+    "items": [
+      {
+        "title": "Pevný rozpočet",
+        "text": "Suma je uvedená v zmluve. Ak materiál zdražie, je to naša starosť."
+      },
+      {
+        "title": "Termín 45 dní",
+        "text": "Za omeškanie platíme pokutu 0,5 % zo sumy za každý deň."
+      },
+      {
+        "title": "3 roky záruky",
+        "text": "Vady na vykonaných prácach odstránime bezplatne tri roky po odovzdaní."
+      },
+      {
+        "title": "Platba po etapách",
+        "text": "Platíte podľa podpísaných protokolov o etapách, bez vysokej zálohy."
+      }
+    ]
+  },
+  "reviews": {
+    "title": "Referencie",
+    "disclaimer": "",
+    "items": [
+      {
+        "name": "Martina K.",
+        "meta": "2-izbový, Petržalka",
+        "text": "Rozpočet zostal rovnaký do posledného eura. Odovzdali za 43 dní a po pol roku bývania nemáme žiadne výhrady."
+      },
+      {
+        "name": "Dmitrij S.",
+        "meta": "3-izbový, Ružinov",
+        "text": "Páči sa mi, že každú etapu sme preberali protokolom. Vždy bolo jasné, za čo platím."
+      },
+      {
+        "name": "Peter H.",
+        "meta": "Garsónka, Dúbravka",
+        "text": "Vadu na obkladoch sme našli po mesiaci. Opravili ju za dva dni a bez dohadovania."
+      }
+    ],
+    "object": "Objekt"
+  },
+  "faq": {
+    "title": "Časté otázky",
+    "items": [
+      {
+        "q": "Naozaj trvá rekonštrukcia 45 dní?",
+        "a": "Pri byte do 100 m² áno. Termín je zapísaný v zmluve a za omeškanie platí zmluvná pokuta."
+      },
+      {
+        "q": "Môže rozpočet počas prác narásť?",
+        "a": "Nie. Zmeny sú možné iba vtedy, ak si vyžiadate práce navyše, a to len s vaším písomným súhlasom."
+      },
+      {
+        "q": "Kto nakupuje materiál?",
+        "a": "My, podľa odsúhlaseného zoznamu. Materiál si môžete vybrať aj sami, zohľadníme to v rozpočte."
+      },
+      {
+        "q": "Čo zahŕňa záruka?",
+        "a": "Všetky práce, ktoré sme vykonali: finálne úpravy, elektrinu, vodu. Nevzťahuje sa na opotrebenie a poškodenie zavinené obyvateľmi."
+      },
+      {
+        "q": "Dá sa bývať v byte počas rekonštrukcie?",
+        "a": "Neodporúčame to: prach a hluk prekážajú práci aj vám. Pri novostavbách to zvyčajne nie je potrebné."
+      }
+    ]
+  },
+  "contacts": {
+    "title": "Kontakt",
+    "lead": "Napíšte alebo zavolajte, odpovieme do jedného pracovného dňa.",
+    "addressLabel": "Adresa",
+    "address": "Obchodná 12, 811 06 Bratislava",
+    "phoneLabel": "Telefón",
+    "phone": "+421 900 000 000",
+    "emailLabel": "E-mail",
+    "email": "hello@domovo.example",
+    "hoursLabel": "Otváracie hodiny",
+    "hours": "Po–Pi 9:00–18:00",
+    "messengers": "Komunikátory",
+    "mapTitle": "Mapa: kancelária Domovo v Bratislave",
+    "formTitle": "Odoslať dopyt"
+  },
+  "marquee": [
+    "Pevný rozpočet",
+    "45 dní do kľúčov",
+    "Záruka 3 roky",
+    "Platba po etapách",
+    "Rekonštrukcia bez prekvapení"
+  ],
+  "legal": {
+    "label": "Právne informácie",
+    "back": "← Na hlavnú stránku",
+    "note": "Text má informatívny charakter.",
+    "links": {
+      "privacy": "Zásady ochrany osobných údajov",
+      "terms": "Podmienky",
+      "cookies": "Cookies"
+    },
+    "privacy": {
+      "title": "Zásady ochrany osobných údajov",
+      "sections": [
+        {
+          "h": "Aké údaje získavame",
+          "p": "Zbierame meno, telefón a poznámku k požiadavke, aby sme vás mohli kontaktovať. Údaje nezdieľame s tretími stranami."
+        },
+        {
+          "h": "Ako ich používame",
+          "p": "Zástupný text: údaje by sa používali len na kontakt k dopytu a výpočet rozpočtu."
+        },
+        {
+          "h": "Vaše práva",
+          "p": "Zástupný text: popis práva na prístup, opravu a vymazanie údajov."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Podmienky používania",
+      "sections": [
+        {
+          "h": "Účel stránky",
+          "p": "Stránka prijíma len údaje, ktoré nám sami odošlete cez formulár."
+        },
+        {
+          "h": "Kalkulačka",
+          "p": "Výpočet je orientačný a nie je ponukou. Konečná cena sa určí v zmluve po obhliadke."
+        },
+        {
+          "h": "Zodpovednosť",
+          "p": "Zástupný text: obmedzenie zodpovednosti a riešenie sporov."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Zásady cookies",
+      "sections": [
+        {
+          "h": "Čo sú cookies",
+          "p": "Malé súbory, ktoré si stránka ukladá v prehliadači."
+        },
+        {
+          "h": "Čo používame my",
+          "p": "Stránka používa len technicky nevyhnutné cookies a nepripája analytiku."
+        },
+        {
+          "h": "Ako ich spravovať",
+          "p": "Zástupný text: v reálnom projekte by tu boli nastavenia súhlasu."
+        }
+      ]
+    }
+  }
+}

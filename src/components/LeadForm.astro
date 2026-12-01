@@ -1,0 +1,41 @@
+---
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang; id: string; withCalc?: boolean; dark?: boolean; compact?: boolean }
+const { lang, id, withCalc = false, dark = false, compact = false } = Astro.props;
+---
+<form
+  data-lead
+  data-lang={lang}
+  data-msg-ok={t(lang, 'form.ok')}
+  data-msg-error={t(lang, 'form.error')}
+  data-msg-sending={t(lang, 'form.sending')}
+  class:list={['grid gap-3', dark && 'lead-dark']}
+>
+  <div>
+    <label for={`${id}-name`} class="label">{t(lang, 'form.name')}</label>
+    <input id={`${id}-name`} name="name" type="text" class="field" required minlength="2" maxlength="80" autocomplete="name" />
+  </div>
+  <div>
+    <label for={`${id}-phone`} class="label">{t(lang, 'form.phone')}</label>
+    <input
+      id={`${id}-phone`} name="phone" type="tel" class="field" required
+      inputmode="tel" autocomplete="tel" placeholder="+421 900 000 000"
+      pattern="\+?[0-9\s().\-]{7,25}" maxlength="25"
+    />
+  </div>
+  {!compact && (
+    <div>
+      <label for={`${id}-comment`} class="label">{t(lang, 'form.comment')}</label>
+      <textarea id={`${id}-comment`} name="comment" rows="3" maxlength="1000" class="field"></textarea>
+    </div>
+  )}
+
+
+  <button type="submit" class="btn mt-2">{t(lang, 'form.submit')}</button>
+  <p data-status role="status" aria-live="polite" class="text-sm font-semibold data-[state=error]:text-accent-dark"></p>
+  {!compact && <p class="privacy text-xs text-muted">{t(lang, 'form.privacy')}</p>}
+</form>
+
+<script>
+  import '../scripts/lead';
+</script>

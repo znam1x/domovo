@@ -1,0 +1,456 @@
+{
+  "meta": {
+    "title": "Domovo — turnkey apartment renovation in Bratislava",
+    "description": "Fixed estimate, 45-day delivery, 3-year warranty."
+  },
+  "nav": {
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "process": "How we work",
+    "faq": "FAQ",
+    "contacts": "Contacts",
+    "calculator": "Calculate cost",
+    "menu": "Menu"
+  },
+  "common": {
+    "skip": "Skip to content",
+    "demo": "",
+    "perM2": "per m²",
+    "from": "from",
+    "perPoint": "per point",
+    "perJob": "per job"
+  },
+  "hero": {
+    "eyebrow": "Renovation of new-build apartments, Bratislava",
+    "title": "Turnkey renovation in 45 days at a fixed price",
+    "subtitle": "We name the price before work starts and we don't change it. If we miss the deadline, we pay a contractual penalty.",
+    "cta": "Calculate cost",
+    "stats": [
+      {
+        "value": "12 years",
+        "label": "in business"
+      },
+      {
+        "value": "480+",
+        "label": "apartments delivered"
+      },
+      {
+        "value": "3 years",
+        "label": "warranty on work"
+      }
+    ],
+    "imageAlt": "Bright living room after renovation"
+  },
+  "calc": {
+    "title": "Cost calculator",
+    "lead": "A rough price in a minute. We prepare the exact estimate after a site visit and lock it into the contract.",
+    "area": "Area, m²",
+    "areaHint": "From 20 to 300 m²",
+    "type": "Type of renovation",
+    "types": {
+      "cosmetic": {
+        "name": "Cosmetic",
+        "hint": "Painting, wallpaper, floors. No utilities replacement."
+      },
+      "capital": {
+        "name": "Full renovation",
+        "hint": "Electrics, plumbing, screed, tiling."
+      },
+      "design": {
+        "name": "Designer",
+        "hint": "Full renovation with bespoke solutions."
+      }
+    },
+    "rooms": "Number of rooms",
+    "roomsOptions": [
+      "1 room",
+      "2 rooms",
+      "3 rooms",
+      "4 rooms",
+      "5 or more"
+    ],
+    "design": "I need a design project",
+    "resultLabel": "Estimated cost",
+    "from": "from",
+    "to": "to",
+    "empty": "Enter an area between 20 and 300 m²",
+    "note": "This is an estimate, not an offer. The final price is fixed in the contract after a site visit.",
+    "formTitle": "Get an exact estimate",
+    "formLead": "Leave your contacts and we will call you within one business day.",
+    "roomsShort": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5+"
+    ],
+    "includes": {
+      "title": "What the range includes",
+      "items": [
+        "Work and materials at the chosen level",
+        "Waste removal and cleaning after the works",
+        "3-year warranty on the work"
+      ]
+    },
+    "cta": "Get an exact estimate",
+    "summary": "Your estimate: {area} m², {type}, {min} – {max}",
+    "breakdown": {
+      "title": "Estimate breakdown",
+      "works": "Work",
+      "materials": "Materials",
+      "other": "Other"
+    }
+  },
+  "form": {
+    "name": "Name",
+    "phone": "Phone",
+    "comment": "Comment (optional)",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "ok": "Thank you! Your request has been sent, we will contact you soon.",
+    "error": "Could not send. Please check the fields and try again.",
+    "privacy": "The request is used only to answer your enquiry."
+  },
+  "services": {
+    "title": "Services",
+    "lead": "Prices are \"from\" and depend on the condition of the apartment.",
+    "items": [
+      {
+        "title": "Cosmetic renovation",
+        "text": "Refresh walls, ceilings and floors without touching utilities.",
+        "details": {
+          "includes": [
+            "Preparing and painting walls and ceilings",
+            "Wallpaper or decorative coating",
+            "Laying laminate or linoleum"
+          ],
+          "term": "14–25 days",
+          "basis": "Priced per m² of floor; materials of the chosen level are within the range.",
+          "excludes": [
+            "Replacing wiring and pipes",
+            "Layout changes"
+          ]
+        }
+      },
+      {
+        "title": "Full renovation",
+        "text": "Electrics, plumbing, screed, wall leveling and finishing.",
+        "details": {
+          "includes": [
+            "Electrics and plumbing with hidden-work reports",
+            "Screed and wall leveling",
+            "Tiling, painting, floors, doors"
+          ],
+          "term": "30–45 days",
+          "basis": "Per m² of area; the estimate is fixed in the contract after a site visit.",
+          "excludes": [
+            "Furniture and appliances",
+            "Design project (ordered separately)"
+          ]
+        }
+      },
+      {
+        "title": "Designer renovation",
+        "text": "Bespoke solutions, material selection and design supervision.",
+        "details": {
+          "includes": [
+            "Bespoke solutions and material selection",
+            "Designer supervision",
+            "Full renovation turnkey"
+          ],
+          "term": "45–70 days",
+          "basis": "Per m² of area; special materials are agreed in the estimate.",
+          "excludes": [
+            "Furniture made to custom drawings",
+            "Decor items"
+          ]
+        }
+      },
+      {
+        "title": "Bathroom turnkey",
+        "text": "Waterproofing, tiling, fixtures and furniture in one go.",
+        "details": {
+          "includes": [
+            "Waterproofing and tiling",
+            "Installing fixtures and furniture",
+            "Ventilation and lighting"
+          ],
+          "term": "14–21 days",
+          "basis": "A fixed price per job for up to 6 m².",
+          "excludes": [
+            "Enlarging the bathroom into walls",
+            "Fixtures above the chosen level"
+          ]
+        }
+      },
+      {
+        "title": "Electrics and plumbing",
+        "text": "Wiring, panel, underfloor heating, pipe replacement with hidden-work reports.",
+        "details": {
+          "includes": [
+            "Wiring and electrical points",
+            "Panel and earthing",
+            "Pipe replacement and underfloor heating"
+          ],
+          "term": "7–14 days",
+          "basis": "Per point: socket, switch, light or water outlet.",
+          "excludes": [
+            "Finishing after chasing walls",
+            "Approvals from the building manager"
+          ]
+        }
+      },
+      {
+        "title": "Design project",
+        "text": "Layout, renders and working drawings for the crew.",
+        "details": {
+          "includes": [
+            "Layout and zoning",
+            "Renders of the main rooms",
+            "Working drawings for the crew"
+          ],
+          "term": "10–20 days",
+          "basis": "Per m² of apartment area.",
+          "excludes": [
+            "Design supervision (a separate service)",
+            "Furniture purchasing"
+          ]
+        }
+      }
+    ],
+    "labels": {
+      "open": "Details",
+      "close": "Close",
+      "includes": "Included",
+      "term": "Duration",
+      "basis": "What the price is based on",
+      "excludes": "Not included"
+    }
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "lead": "Drag the slider to compare before and after.",
+    "filterLabel": "Type of renovation",
+    "filters": {
+      "all": "All",
+      "cosmetic": "Cosmetic",
+      "capital": "Full",
+      "design": "Designer"
+    },
+    "before": "Before",
+    "after": "After",
+    "slider": "Before and after comparison, project {title}",
+    "meta": "{area} m² · {days} days",
+    "beforeAlt": "Apartment before renovation",
+    "afterAlt": "Apartment after renovation",
+    "details": {
+      "open": "Details",
+      "close": "Close",
+      "area": "Area",
+      "district": "District",
+      "term": "Duration",
+      "type": "Type of renovation",
+      "days": "{days} days"
+    },
+    "projects": {
+      "p1": "A refreshed living room: painted walls, new flooring and lighting. No changes to utilities.",
+      "p2": "A kitchen with new wiring and plumbing, tiles and cabinets. Every stage accepted with a report.",
+      "p3": "A turnkey bathroom: waterproofing, tiling, fixtures and furniture in one go.",
+      "p4": "A bespoke bedroom: selected materials, lighting and designer supervision until handover.",
+      "p5": "A kids' room with safe materials, underfloor heating and space for play and study.",
+      "p6": "A hallway with new flooring, a built-in wardrobe and lighting. Ready in 12 days."
+    },
+    "rooms": {
+      "living": "Living room",
+      "kitchen": "Kitchen",
+      "bathroom": "Bathroom",
+      "bedroom": "Bedroom",
+      "kids": "Kids' room",
+      "hallway": "Hallway"
+    },
+    "altBefore": "{room} before renovation",
+    "altAfter": "{room} after renovation"
+  },
+  "process": {
+    "title": "How we work",
+    "lead": "Five steps, 45 days from contract to keys.",
+    "steps": [
+      {
+        "title": "Survey and contract",
+        "text": "We visit, measure, define the scope and sign the contract.",
+        "days": "Days 1–3"
+      },
+      {
+        "title": "Estimate and materials",
+        "text": "We agree the estimate and order materials in advance.",
+        "days": "Days 4–7"
+      },
+      {
+        "title": "Rough works",
+        "text": "Utilities, screed, leveling. Hidden-work reports.",
+        "days": "Days 8–25"
+      },
+      {
+        "title": "Finishing",
+        "text": "Tiling, painting, floors, doors, fixtures.",
+        "days": "Days 26–40"
+      },
+      {
+        "title": "Handover and cleaning",
+        "text": "We inspect together, fix remarks and clean up.",
+        "days": "Days 41–45"
+      }
+    ]
+  },
+  "guarantees": {
+    "title": "Warranty and contract",
+    "items": [
+      {
+        "title": "Fixed estimate",
+        "text": "The sum is written into the contract. If materials get pricier, that is our cost."
+      },
+      {
+        "title": "45-day deadline",
+        "text": "For delays we pay a penalty of 0.5% of the sum for each day."
+      },
+      {
+        "title": "3-year warranty",
+        "text": "We fix workmanship defects free of charge for three years after handover."
+      },
+      {
+        "title": "Staged payments",
+        "text": "You pay against signed completion reports, with no large prepayment."
+      }
+    ]
+  },
+  "reviews": {
+    "title": "Reviews",
+    "disclaimer": "",
+    "items": [
+      {
+        "name": "Martina K.",
+        "meta": "2-room, Petržalka",
+        "text": "The estimate stayed the same to the last euro. Delivered in 43 days, and we have lived here for half a year with no complaints."
+      },
+      {
+        "name": "Dmitrij S.",
+        "meta": "3-room, Ružinov",
+        "text": "I like that every stage was accepted with a report. It was always clear what I was paying for."
+      },
+      {
+        "name": "Peter H.",
+        "meta": "Studio, Dúbravka",
+        "text": "A tile defect showed up a month later. It was fixed in two days, no arguments."
+      }
+    ],
+    "object": "Project"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Is it true that renovation takes 45 days?",
+        "a": "For apartments up to 100 m², yes. The deadline is in the contract, and a penalty applies for delays."
+      },
+      {
+        "q": "Can the estimate grow during the work?",
+        "a": "No. Changes are possible only if you ask for extra work, and only with your written consent."
+      },
+      {
+        "q": "Who buys the materials?",
+        "a": "We do, from an agreed list. You can choose materials yourself, and we will reflect that in the estimate."
+      },
+      {
+        "q": "What does the warranty cover?",
+        "a": "All work we did: finishing, electrics, plumbing. Wear and damage caused by residents are not covered."
+      },
+      {
+        "q": "Can I live in the apartment during renovation?",
+        "a": "We don't recommend it: dust and noise get in the way of both the work and you. For new builds it is usually not necessary."
+      }
+    ]
+  },
+  "contacts": {
+    "title": "Contacts",
+    "lead": "Write or call, we reply within one business day.",
+    "addressLabel": "Address",
+    "address": "Obchodná 12, 811 06 Bratislava",
+    "phoneLabel": "Phone",
+    "phone": "+421 900 000 000",
+    "emailLabel": "Email",
+    "email": "hello@domovo.example",
+    "hoursLabel": "Opening hours",
+    "hours": "Mon–Fri 9:00–18:00",
+    "messengers": "Messengers",
+    "mapTitle": "Map: Domovo office in Bratislava",
+    "formTitle": "Send a request"
+  },
+  "marquee": [
+    "Fixed estimate",
+    "45 days to keys",
+    "3-year warranty",
+    "Pay by stages",
+    "Renovation without surprises"
+  ],
+  "legal": {
+    "label": "Legal information",
+    "back": "← Back to home",
+    "note": "The text is for information only.",
+    "links": {
+      "privacy": "Privacy policy",
+      "terms": "Terms",
+      "cookies": "Cookies"
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "sections": [
+        {
+          "h": "What data we receive",
+          "p": "We collect your name, phone number and request comment so we can contact you. We do not share this data with third parties."
+        },
+        {
+          "h": "How we use it",
+          "p": "Placeholder: data would only be used to follow up on a request and prepare an estimate."
+        },
+        {
+          "h": "Your rights",
+          "p": "Placeholder: a description of the rights to access, correct and delete data."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "sections": [
+        {
+          "h": "Purpose of the site",
+          "p": "The site only receives the data you send through the form."
+        },
+        {
+          "h": "Calculator",
+          "p": "The calculation is an estimate, not an offer. The final price is fixed in the contract after a site visit."
+        },
+        {
+          "h": "Liability",
+          "p": "Placeholder: limits of liability and dispute resolution."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "sections": [
+        {
+          "h": "What cookies are",
+          "p": "Small files a site stores in your browser."
+        },
+        {
+          "h": "What we use",
+          "p": "The site uses only strictly necessary cookies and loads no analytics."
+        },
+        {
+          "h": "How to manage them",
+          "p": "Placeholder: a real project would have consent settings here."
+        }
+      ]
+    }
+  }
+}

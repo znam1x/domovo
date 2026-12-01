@@ -1,0 +1,19 @@
+---
+import { languages, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+---
+<nav aria-label="Language" class="flex gap-1 text-sm">
+  {(Object.keys(languages) as Lang[]).map((l) => (
+    <a
+      href={`/${l}/`}
+      hreflang={l}
+      lang={l}
+      title={languages[l]}
+      aria-current={l === lang ? 'true' : undefined}
+      class:list={[
+        'flex min-h-11 items-center rounded-full px-2 font-semibold min-[400px]:px-3 uppercase',
+        l === lang ? 'bg-ink text-white' : 'text-muted hover:text-ink',
+      ]}
+    >{l}</a>
+  ))}
+</nav>

@@ -1,0 +1,75 @@
+---
+import BeforeAfter from './BeforeAfter.astro';
+import { t, type Lang } from '../i18n';
+import { PROJECTS } from '../data/projects';
+
+const { lang } = Astro.props as { lang: Lang };
+const filters = ['all', 'cosmetic', 'capital', 'design'] as const;
+---
+<section id="portfolio" class="section overflow-hidden" aria-labelledby="portfolio-title">
+  <div class="container-x flex flex-wrap items-end justify-between gap-6">
+    <h2 id="portfolio-title" class="h2" data-reveal>{t(lang, 'portfolio.title')}</h2>
+    <fieldset data-reveal>
+      <legend class="sr-only">{t(lang, 'portfolio.filterLabel')}</legend>
+      <div class="flex flex-wrap gap-2">
+        {filters.map((f) => (
+          <label class="pill">
+            <input type="radio" name="pf" value={f} checked={f === 'all'} class="sr-only" />
+            {t(lang, `portfolio.filters.${f}`)}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+
+  <ul class="track mt-10 md:mt-14" tabindex="0" aria-label={t(lang, 'portfolio.title')} data-reveal>
+    {PROJECTS.map((p) => (
+      <li data-project data-type={p.type}>
+        <article>
+          <BeforeAfter lang={lang} before={p.before} after={p.after} title={p.title} room={p.room} />
+          <button type="button" data-open={`pd-${p.id}`} aria-haspopup="dialog" class="mt-3 flex min-h-12 w-full items-center justify-between gap-3 rounded-xl text-left">
+            <span>
+              <span class="block font-heading text-xl font-extrabold">{t(lang, `portfolio.rooms.${p.room}`)} · {p.title}</span>
+              <span class="block text-sm text-muted">{t(lang, 'portfolio.meta').replace('{area}', String(p.area)).replace('{days}', String(p.days))}</span>
+            </span>
+            <span class="shrink-0 text-sm font-semibold text-accent-dark underline underline-offset-4">{t(lang, 'portfolio.details.open')} →</span>
+          </button>
+        </article>
+      </li>
+    ))}
+  </ul>
+
+  {PROJECTS.map((p) => (
+    <dialog id={`pd-${p.id}`} class="pd" aria-labelledby={`pd-${p.id}-t`}>
+      <div class="p-4 sm:p-6">
+        <div class="mb-4 flex items-start justify-between gap-4">
+          <h3 id={`pd-${p.id}-t`} class="font-heading text-3xl font-extrabold">{p.title}</h3>
+          <button type="button" data-close class="flex size-11 shrink-0 items-center justify-center rounded-full ring-1 ring-ink/15 hover:ring-ink/40" aria-label={t(lang, 'portfolio.details.close')}>
+            <span aria-hidden="true" class="text-xl leading-none">×</span>
+          </button>
+        </div>
+        <BeforeAfter lang={lang} before={p.before} after={p.after} title={p.title} room={p.room} />
+        <p class="mt-5 text-lg leading-relaxed">{t(lang, `portfolio.projects.${p.id}`)}</p>
+        <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 sm:grid-cols-4">
+          <div><dt class="text-sm text-muted">{t(lang, 'portfolio.details.area')}</dt><dd class="font-heading font-bold">{p.area} m²</dd></div>
+          <div><dt class="text-sm text-muted">{t(lang, 'portfolio.details.district')}</dt><dd class="font-heading font-bold">{p.title}</dd></div>
+          <div><dt class="text-sm text-muted">{t(lang, 'portfolio.details.term')}</dt><dd class="font-heading font-bold">{t(lang, 'portfolio.details.days').replace('{days}', String(p.days))}</dd></div>
+          <div><dt class="text-sm text-muted">{t(lang, 'portfolio.details.type')}</dt><dd class="font-heading font-bold">{t(lang, `portfolio.filters.${p.type}`)}</dd></div>
+        </dl>
+      </div>
+    </dialog>
+  ))}
+</section>
+
+<script>
+  const radios = document.querySelectorAll<HTMLInputElement>('input[name="pf"]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-project]');
+  const track = document.querySelector<HTMLElement>('.track');
+  radios.forEach((r) =>
+    r.addEventListener('change', () => {
+      cards.forEach((c) => (c.hidden = !(r.value === 'all' || c.dataset.type === r.value)));
+      track?.scrollTo({ left: 0 });
+    })
+  );
+</script>
+

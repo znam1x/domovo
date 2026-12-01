@@ -1,0 +1,53 @@
+---
+/**
+ * Фото из src/assets/photos/<name>.(jpg|jpeg|png|webp).
+ * Astro сам делает WebP, srcset и lazy-loading. Если файла нет, показываем
+ * нарисованную изометрическую 3D-комнату (lib/roomart.ts), так что сайт выглядит завершённым
+ * и без стоковых снимков; положишь настоящее фото с тем же именем, оно заменит рисунок.
+ */
+import { Image } from 'astro:assets';
+import { roomSvg } from '../lib/roomart';
+import { REMOTE_PHOTOS, remoteUrl } from '../data/remote-photos';
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes: string;
+  widths?: number[];
+  priority?: boolean;
+  class?: string;
+}
+const { name, alt, sizes, widths = [480, 800, 1200], priority = false, class: cls = '' } = Astro.props;
+
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
+const found = Object.entries(all).find(
+  ([path]) => path.split('/').pop()!.replace(/\.[^.]+$/, '') === name
+);
+const remote = !found ? REMOTE_PHOTOS[name] : undefined;
+---
+{found ? (
+  <Image
+    src={found[1].default}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    format="webp"
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding="async"
+    class:list={['h-full w-full object-cover', cls]}
+  />
+) : remote ? (
+  <img
+    src={remoteUrl(remote.id, 900)}
+    srcset={`${remoteUrl(remote.id, 480)} 480w, ${remoteUrl(remote.id, 900)} 900w, ${remoteUrl(remote.id, 1400)} 1400w`}
+    sizes={sizes}
+    alt={alt}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding="async"
+    referrerpolicy="no-referrer"
+    class:list={['h-full w-full object-cover', cls]}
+  />
+) : (
+  <div role="img" aria-label={alt} class:list={['h-full w-full [&>svg]:h-full [&>svg]:w-full', cls]} set:html={roomSvg(name)} />
+)}

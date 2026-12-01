@@ -1,0 +1,36 @@
+---
+import Room3D from './Room3D.astro';
+import { get, t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const steps = get<{ title: string; text: string; days: string }[]>(lang, 'process.steps');
+---
+<!-- Липкая сцена: пока прокручиваешь секцию, 3D-комната собирается (--p задаёт motion.ts) -->
+<section id="process" data-scrub style="--p:1;--spin:34deg" aria-labelledby="process-title">
+  <div class="scrub-sticky">
+    <div class="container-x grid w-full items-center gap-2 py-10 md:grid-cols-2 md:gap-16 md:py-0">
+      <div class="order-2 md:order-1">
+        <h2 id="process-title" class="h2">{t(lang, 'process.title')}</h2>
+        <ol class="mt-6 md:mt-10">
+          {steps.map((s, i) => (
+            <li class:list={['step border-b border-ink/10', i === 0 && 'is-active']}>
+              <h3>
+                <button type="button" id={`step-${i}-tab`} aria-expanded={i === 0} aria-controls={`step-${i}-panel`} class="flex min-h-12 w-full cursor-pointer items-baseline gap-4 py-2.5 text-left">
+                  <span class="w-6 shrink-0 font-heading text-sm font-bold text-accent">{i + 1}</span>
+                  <span class="text-xl font-extrabold sm:text-2xl md:text-3xl">{s.title}</span>
+                  <span class="ml-auto whitespace-nowrap text-sm font-semibold text-muted">{s.days.replace(/\D*(\d+).*?(\d+)/, '$1–$2')}</span>
+                </button>
+              </h3>
+              <div class="more" id={`step-${i}-panel`} role="region" aria-labelledby={`step-${i}-tab`}>
+                <div><p class="mb-3 ml-10 max-w-md text-sm leading-relaxed text-muted md:text-base">{s.text}</p></div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="order-1 md:order-2">
+        <Room3D label={t(lang, 'process.title')} />
+      </div>
+    </div>
+  </div>
+</section>

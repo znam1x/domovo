@@ -1,0 +1,37 @@
+---
+import { get, t, type Lang } from '../i18n';
+import { PROJECTS } from '../data/projects';
+const { lang } = Astro.props as { lang: Lang };
+const items = get<{ name: string; meta: string; text: string }[]>(lang, 'reviews.items');
+// Отзыв → объект портфолио (по порядку: Петржалка, Ружинов, Дубравка)
+const projectIds = ['p1', 'p2', 'p4'];
+const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').toUpperCase();
+---
+<section id="reviews" class="section pt-0 md:pt-0" aria-labelledby="reviews-title">
+  <div class="container-x">
+    <h2 id="reviews-title" class="sr-only">{t(lang, 'reviews.title')}</h2>
+    <ul class="grid gap-4 md:flex md:snap-x md:snap-mandatory md:overflow-x-auto md:pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible" tabindex="0" aria-label={t(lang, 'reviews.title')}>
+      {items.map((r, i) => {
+        const project = PROJECTS.find((p) => p.id === projectIds[i]);
+        return (
+          <li class="flex flex-col rounded-[1.25rem] border border-line bg-surface p-4 md:shrink-0 md:basis-[58%] md:snap-start md:p-5 lg:basis-auto" data-reveal style={`--i:${i}`}>
+            <blockquote class="text-base font-medium leading-snug md:text-lg">{r.text}</blockquote>
+            <div class="mt-auto flex items-center gap-3 pt-4">
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-ink font-heading text-sm font-bold text-white" aria-hidden="true">{initials(r.name)}</span>
+              <p class="min-w-0">
+                <span class="block font-heading text-sm font-bold">{r.name}</span>
+                <span class="block text-sm text-muted">{r.meta}</span>
+              </p>
+            </div>
+            {project && (
+              <a href="#portfolio" data-open={`pd-${project.id}`} class="mt-4 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-accent-dark underline underline-offset-4">
+                {t(lang, 'reviews.object')}: {project.title} →
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+    {t(lang, 'reviews.disclaimer') && <p class="mt-8 text-xs text-muted">{t(lang, 'reviews.disclaimer')}</p>}
+  </div>
+</section>

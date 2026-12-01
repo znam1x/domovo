@@ -1,0 +1,74 @@
+---
+import { get, t, type Lang } from '../i18n';
+import { SERVICE_FROM } from '../config/pricing';
+import { priceEur } from '../lib/format';
+
+interface Item {
+  title: string;
+  text: string;
+  details: { includes: string[]; term: string; basis: string; excludes: string[] };
+}
+const { lang } = Astro.props as { lang: Lang };
+const items = get<Item[]>(lang, 'services.items');
+const UNIT_KEY = { m2: 'common.perM2', point: 'common.perPoint', job: 'common.perJob' } as const;
+const keys = ['cosmetic', 'capital', 'design', 'bathroom', 'engineering', 'designProject'] as const;
+const price = (i: number) => {
+  const p = SERVICE_FROM[keys[i]];
+  return `${t(lang, 'common.from')} ${priceEur(p.price, lang)} ${t(lang, UNIT_KEY[p.unit])}`;
+};
+---
+<section id="services" class="section" aria-labelledby="services-title">
+  <div class="container-x">
+    <h2 id="services-title" class="h2" data-reveal>{t(lang, 'services.title')}</h2>
+
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 md:mt-8 lg:grid-cols-3">
+      {items.map((item, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <button type="button" data-open={`sd-${i}`} aria-haspopup="dialog" class="flex h-full w-full cursor-pointer flex-col rounded-[1.25rem] border border-line bg-surface p-4 text-left transition-colors hover:border-ink/40">
+            <span class="font-heading text-xl font-extrabold">{item.title}</span>
+            <span class="mt-1 text-sm text-muted">{item.text}</span>
+            <span class="mt-auto flex items-end justify-between gap-3 pt-4">
+              <span class="font-heading text-base font-bold">{price(i)}</span>
+              <span class="shrink-0 text-sm font-semibold text-accent-dark underline underline-offset-4">{t(lang, 'services.labels.open')} →</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {items.map((item, i) => (
+    <dialog id={`sd-${i}`} class="pd" aria-labelledby={`sd-${i}-t`}>
+      <div class="p-4 sm:p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 id={`sd-${i}-t`} class="font-heading text-3xl font-extrabold">{item.title}</h3>
+            <p class="mt-1 font-heading font-bold text-accent-dark">{price(i)}</p>
+          </div>
+          <button type="button" data-close class="flex size-11 shrink-0 items-center justify-center rounded-full ring-1 ring-ink/15 hover:ring-ink/40" aria-label={t(lang, 'services.labels.close')}>
+            <span aria-hidden="true" class="text-xl leading-none">×</span>
+          </button>
+        </div>
+        <p class="mt-4 text-lg leading-relaxed">{item.text}</p>
+        <dl class="mt-5 grid gap-5 border-t border-line pt-5 sm:grid-cols-2">
+          <div>
+            <dt class="text-sm font-semibold text-muted">{t(lang, 'services.labels.includes')}</dt>
+            <dd><ul class="mt-2 grid gap-1.5">{item.details.includes.map((x) => <li class="flex gap-3"><span class="text-accent" aria-hidden="true">✓</span>{x}</li>)}</ul></dd>
+          </div>
+          <div>
+            <dt class="text-sm font-semibold text-muted">{t(lang, 'services.labels.excludes')}</dt>
+            <dd><ul class="mt-2 grid gap-1.5">{item.details.excludes.map((x) => <li class="flex gap-3"><span class="text-muted" aria-hidden="true">–</span>{x}</li>)}</ul></dd>
+          </div>
+          <div>
+            <dt class="text-sm font-semibold text-muted">{t(lang, 'services.labels.term')}</dt>
+            <dd class="mt-2 font-heading font-bold">{item.details.term}</dd>
+          </div>
+          <div>
+            <dt class="text-sm font-semibold text-muted">{t(lang, 'services.labels.basis')}</dt>
+            <dd class="mt-2">{item.details.basis}</dd>
+          </div>
+        </dl>
+      </div>
+    </dialog>
+  ))}
+</section>

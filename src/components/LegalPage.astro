@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { get, t, type Lang } from '../i18n';
+interface Props { lang: Lang; kind: 'privacy' | 'terms' | 'cookies' }
+const { lang, kind } = Astro.props;
+const title = t(lang, `legal.${kind}.title`);
+const paragraphs = get<{ h: string; p: string }[]>(lang, `legal.${kind}.sections`);
+---
+<Layout lang={lang} title={title}>
+  <section class="section" aria-labelledby="legal-title">
+    <div class="container-x max-w-3xl">
+      <a href={`/${lang}/`} class="inline-flex min-h-11 items-center text-sm font-semibold text-accent-dark underline underline-offset-4">{t(lang, 'legal.back')}</a>
+      <h1 id="legal-title" class="h2 mt-4">{title}</h1>
+      <p class="mt-4 rounded-xl border border-line bg-surface px-4 py-3 text-sm font-semibold">{t(lang, 'legal.note')}</p>
+      <div class="mt-8 grid gap-6">
+        {paragraphs.map((s) => (
+          <div>
+            <h2 class="font-heading text-xl font-bold">{s.h}</h2>
+            <p class="mt-2 text-muted">{s.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

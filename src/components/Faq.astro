@@ -1,0 +1,22 @@
+---
+import { get, t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const items = get<{ q: string; a: string }[]>(lang, 'faq.items');
+---
+<section id="faq" class="section pt-0 md:pt-0" aria-labelledby="faq-title">
+  <div class="container-x grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+    <h2 id="faq-title" class="h2" data-reveal>{t(lang, 'faq.title')}</h2>
+    <div data-reveal>
+      {/* <details> даёт доступный аккордеон без JS; одинаковый name = «один открытый» */}
+      {items.map((item) => (
+        <details name="faq" class="group">
+          <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-3 font-heading text-xl font-bold md:text-2xl [&::-webkit-details-marker]:hidden">
+            {item.q}
+            <span class="text-3xl text-accent transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="max-w-xl pb-5 text-lg text-muted">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

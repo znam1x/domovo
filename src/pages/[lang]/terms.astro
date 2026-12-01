@@ -1,0 +1,12 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { languages, isLang, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+if (!isLang(lang)) return Astro.redirect('/sk/');
+---
+<LegalPage lang={lang} kind="terms" />

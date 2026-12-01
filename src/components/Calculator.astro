@@ -1,0 +1,204 @@
+---
+import LeadForm from './LeadForm.astro';
+import { get, t, type Lang } from '../i18n';
+import { AREA_LIMITS, RATE_PER_M2, type RepairType } from '../config/pricing';
+import { calculate } from '../lib/calc';
+import { money } from '../lib/format';
+
+const { lang } = Astro.props as { lang: Lang };
+const types = Object.keys(RATE_PER_M2) as RepairType[];
+const rooms = get<string[]>(lang, 'calc.roomsShort');
+const includes = get<string[]>(lang, 'calc.includes.items');
+const SPLIT = [['works', 0.55], ['materials', 0.35], ['other', 0.1]] as const;
+
+// Начальные значения; результат считаем при сборке, чтобы блок не был пустым до загрузки JS
+const defaults = { area: 60, type: 'capital' as RepairType, rooms: 2, design: false };
+const initial = calculate(defaults)!;
+const mid = (initial.min + initial.max) / 2;
+---
+<section id="calculator" class="section md:flex md:min-h-[calc(100svh-4rem)] md:items-center" aria-labelledby="calc-title">
+  <div class="container-x grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-24">
+    <div>
+      <h2 id="calc-title" class="h2" data-reveal>{t(lang, 'calc.title')}</h2>
+
+      <form
+        id="calc-form" class="mt-6 grid gap-6 md:mt-8" novalidate
+        data-lang={lang}
+        data-from={t(lang, 'calc.from')}
+        data-to={t(lang, 'calc.to')}
+      >
+        <div data-reveal>
+          <div class="flex items-end justify-between gap-4">
+            <label for="calc-area" class="label !mb-0">{t(lang, 'calc.area')}</label>
+            <input
+              id="calc-area" name="area" type="number" inputmode="numeric"
+              min={AREA_LIMITS.min} max={AREA_LIMITS.max} step="1" value={defaults.area}
+              aria-label={`${t(lang, 'calc.area')} (${t(lang, 'calc.areaHint')})`}
+              class="w-28 border-0 border-b-2 border-ink bg-transparent text-right font-heading text-5xl font-extrabold focus:border-accent focus:outline-none"
+            />
+          </div>
+          <input
+            id="calc-area-range" type="range" class="slider mt-2"
+            min={AREA_LIMITS.min} max={AREA_LIMITS.max} step="1" value={defaults.area}
+            aria-label={t(lang, 'calc.area')}
+          />
+        </div>
+
+        <fieldset data-reveal>
+          <legend class="sr-only">{t(lang, 'calc.type')}</legend>
+          <div class="flex flex-wrap gap-2">
+            {types.map((type) => (
+              <label class="pill !px-7 !text-lg">
+                <input type="radio" name="type" value={type} checked={type === defaults.type} class="sr-only" />
+                {t(lang, `calc.types.${type}.name`)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset data-reveal>
+          <legend class="label">{t(lang, 'calc.rooms')}</legend>
+          <div class="flex flex-wrap gap-2">
+            {rooms.map((label, i) => (
+              <label class="pill !min-w-14 !px-0">
+                <input type="radio" name="rooms" value={i + 1} checked={i + 1 === defaults.rooms} class="sr-only" />
+                {label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <label class="flex min-h-12 w-fit cursor-pointer items-center gap-4 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent" data-reveal>
+          <input type="checkbox" name="design" class="size-6 accent-accent" />
+          <span class="text-lg font-semibold">{t(lang, 'calc.design')}</span>
+        </label>
+      </form>
+    </div>
+
+    <div class="self-start lg:sticky lg:top-28" data-reveal>
+      <output id="calc-result" for="calc-form" aria-live="polite" class="block">
+        <span data-ok class="block font-heading font-extrabold leading-[0.95] tracking-tight">
+          <span class="block text-base font-semibold text-muted">{t(lang, 'calc.from')}</span>
+          <span data-min data-value={initial.min} class="block text-6xl md:text-7xl">{money(initial.min, lang)}</span>
+          <span class="mt-5 block text-base font-semibold text-muted">{t(lang, 'calc.to')}</span>
+          <span data-max data-value={initial.max} class="block text-6xl text-accent md:text-7xl">{money(initial.max, lang)}</span>
+        </span>
+        <span data-empty hidden class="block text-xl font-semibold">{t(lang, 'calc.empty')}</span>
+      </output>
+
+      <div class="mt-5" aria-label={t(lang, 'calc.breakdown.title')} role="group">
+        <div class="flex h-2 overflow-hidden rounded-full bg-line" aria-hidden="true">
+          <i class="block bg-ink" style="width:55%"></i><i class="block bg-accent" style="width:35%"></i>
+        </div>
+        <dl class="mt-2 grid grid-cols-3 gap-2 text-sm">
+          {SPLIT.map(([key, share]) => (
+            <div>
+              <dt class="text-muted">{t(lang, `calc.breakdown.${key}`)}</dt>
+              <dd class="font-heading font-bold" data-break={share}>{money(Math.round((mid * share) / 100) * 100, lang)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="mt-5">
+        <p class="text-sm font-semibold text-muted">{t(lang, 'calc.includes.title')}</p>
+        <ul class="mt-2 grid gap-1 text-sm">
+          {includes.map((x) => <li class="flex gap-3"><span class="text-accent" aria-hidden="true">✓</span>{x}</li>)}
+        </ul>
+      </div>
+
+      <!-- Шаг после расчёта: форма открывается кнопкой и использует параметры калькулятора -->
+      <div class="mt-6 border-t border-ink/15 pt-6">
+        <button type="button" id="calc-open" class="btn" hidden>{t(lang, 'calc.cta')} <span aria-hidden="true">→</span></button>
+        <div id="calc-step">
+          <p id="calc-summary" class="mb-5 text-sm font-semibold" data-tpl={t(lang, 'calc.summary')}></p>
+          <LeadForm lang={lang} id="calc-lead" withCalc compact />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { calculate } from '../lib/calc';
+  import { money, LOCALES } from '../lib/format';
+  import type { RepairType } from '../config/pricing';
+
+  const form = document.getElementById('calc-form') as HTMLFormElement | null;
+  const area = document.getElementById('calc-area') as HTMLInputElement | null;
+  const range = document.getElementById('calc-area-range') as HTMLInputElement | null;
+  const ok = document.querySelector<HTMLElement>('#calc-result [data-ok]');
+  const empty = document.querySelector<HTMLElement>('#calc-result [data-empty]');
+  const minEl = document.querySelector<HTMLElement>('#calc-result [data-min]');
+  const maxEl = document.querySelector<HTMLElement>('#calc-result [data-max]');
+  const summary = document.getElementById('calc-summary');
+  const step = document.getElementById('calc-step');
+  const openBtn = document.getElementById('calc-open') as HTMLButtonElement | null;
+  // Без JS форма видна сразу; с JS она прячется до нажатия кнопки
+  if (step && openBtn) {
+    step.hidden = true;
+    openBtn.hidden = false;
+    openBtn.addEventListener('click', () => {
+      document.getElementById('calc-form')?.dispatchEvent(new Event('change'));
+      step.hidden = false;
+      openBtn.hidden = true;
+      step.querySelector<HTMLInputElement>('input')?.focus();
+    });
+  }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (form && area && range && ok && empty && minEl && maxEl) {
+    const lang = form.dataset.lang as keyof typeof LOCALES;
+
+    // Плавная смена числа
+    const tween = (el: HTMLElement, to: number) => {
+      const from = Number(el.dataset.value ?? to);
+      el.dataset.value = String(to);
+      if (reduced || from === to) { el.textContent = money(to, lang); return; }
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / 450);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = money(Math.round(from + (to - from) * eased), lang);
+        if (Number(el.dataset.value) === to && t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const update = () => {
+      const fd = new FormData(form);
+      const res = calculate({
+        area: Number(area.value),
+        type: fd.get('type') as RepairType,
+        rooms: Number(fd.get('rooms')),
+        design: fd.get('design') === 'on',
+      });
+      ok.hidden = !res;
+      empty.hidden = !!res;
+      if (res) { tween(minEl, res.min); tween(maxEl, res.max); }
+      if (res) {
+        const mid = (res.min + res.max) / 2;
+        document.querySelectorAll<HTMLElement>('[data-break]').forEach((el) => {
+          el.textContent = money(Math.round((mid * Number(el.dataset.break)) / 100) * 100, lang);
+        });
+      }
+      if (summary && res) {
+        const typeLabel = form.querySelector<HTMLInputElement>('input[name="type"]:checked')?.parentElement?.textContent?.trim() ?? '';
+        summary.textContent = (summary.dataset.tpl ?? '')
+          .replace('{area}', String(Number(area.value)))
+          .replace('{type}', typeLabel.toLowerCase())
+          .replace('{min}', money(res.min, lang))
+          .replace('{max}', money(res.max, lang));
+      }
+    };
+
+    area.addEventListener('input', () => {
+      const v = Number(area.value);
+      if (v >= Number(range.min) && v <= Number(range.max)) range.value = String(v);
+      update();
+    });
+    range.addEventListener('input', () => { area.value = range.value; update(); });
+    form.addEventListener('change', update);
+    form.addEventListener('submit', (e) => e.preventDefault()); // Enter в поле не перезагружает страницу
+  }
+</script>
